@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Patungan App - Expense Tracker</title>
+    <!-- New "Wallet" SVG Icon -->
+    <link rel="icon" href="icon-512.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <script>
+        window.onerror = function(msg, url, line, col, error) {
+           // Ignore ResizeObserver errors
+           if(msg.includes("ResizeObserver")) return;
+           alert("Error: " + msg + "\nLine: " + line);
+        };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+    
+    <!-- ... PWA Meta ... -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#22474a">
+    <script src="https://kit.fontawesome.com/472ab9d74f.js" crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <!-- Login Overlay (shown until signed in) -->
+    <div id="login-overlay" class="modal-overlay">
+        <div class="modal">
+            <h3 data-i18n="loginTitle">ログイン</h3>
+            <input type="text" id="login-username" data-i18n-placeholder="loginUserPlaceholder" placeholder="ユーザーネーム" autocomplete="username" />
+            <input type="password" id="login-password" data-i18n-placeholder="loginPassPlaceholder" placeholder="パスワード" autocomplete="current-password" />
+            <p id="login-error" style="color: #c0392b; min-height: 1.2em; margin: 0 0 10px;"></p>
+            <div class="modal-buttons">
+                <button id="btn-login" class="btn-primary" style="width: 100%;" data-i18n="loginBtn">ログイン</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Language Modal (Hidden by default) -->
+    <!-- <div id="language-modal" class="modal-overlay hidden"> -->
+    <div id="language-modal" class="modal-overlay hidden">
+        <div class="modal">
+            <h3 data-i18n="selectLanguage">Select Language</h3>
+            <div class="lang-options" style="display:flex; flex-direction:column; gap:10px; margin-top:15px;">
+                <button class="btn-primary" onclick="changeLangAndClose('id')">Bahasa Indonesia</button>
+                <button class="btn-primary" onclick="changeLangAndClose('en')">English</button>
+                <button class="btn-primary" onclick="changeLangAndClose('jp')">日本語</button>
+            </div>
+            <button class="btn-secondary" style="margin-top:20px;" onclick="closeLangModal()">Close</button>
+        </div>
+    </div>
+    
+    <div class="container" id="app-container" style="display: none;">
+      
+      <!-- HEADER / NAV -->
+      <div class="header-row">
+        <div class="header-left" style="display: flex; align-items: center; gap: 10px;">
+            <button id="btn-back" class="btn-icon hidden" style="background:transparent; color:#333; border:1px solid #ddd;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <h2 id="main-title">
+							<img src="title-icon.png" alt="Spit App Logo" class="split-logo">
+							<span data-i18n="appTitle">Patungan App</span>
+						</h2>
+        </div>
+        
+        <div class="toolbar">
+             <button id="btn-lang-trigger" class="btn-lang" style="min-width: 80px;">Language</button>
+             <button id="btn-logout" class="btn-lang" data-i18n="logoutBtn">ログアウト</button>
+        </div>
+      </div>
+
+      <!-- SCREEN: HOME (Expense List) -->
+      <div id="home-screen">
+         <div class="home-actions" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+             <h3 data-i18n="myExpensesTitle">Data Pengeluaran</h3>
+             <button id="btn-create-expense-fab" class="btn-primary" style="width: auto; padding: 8px 15px;" data-i18n="btnCreateExpense">+ Baru</button>
+         </div>
+         <div id="expense-list" class="expense-grid">
+             <!-- Expense Cards will go here -->
+             <div class="expense-card loading">Loading expenses...</div>
+         </div>
+         <div id="home-grand-total" class="home-grand-total"></div>
+      </div>
+
+      <!-- SCREEN: EXPENSE DETAILS (Hidden by default) -->
+      <div id="expense-screen" class="hidden">
+        <h3 id="current-expense-name" style="margin-top: 0; color: var(--forest-teal);">Expense Name</h3>
+        
+        <input type="text" id="name" data-i18n-placeholder="namePlaceholder" placeholder="Nama (Contoh: Budi)" />
+        <div id="name-suggestions" class="suggestion-chips"></div>
+        
+        
+        <!-- Custom Date Trigger -->
+        <input type="hidden" id="date-value">
+        <div class="popup-wrapper">
+             <div class="input-fake">
+							<i class="fa-solid fa-calendar-days"></i>
+							<span id="date-trigger">Today</span>
+						</div>
+             <div id="popup-calendar-add" class="popup-content hidden">
+                 <!-- Calendar (Add) -->
+                 <div class="calendar-header">
+                    <button class="cal-prev btn" data-target="add"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+                    <span id="cal-title-add">Jan 2026</span>
+                    <button class="cal-next btn" data-target="add"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+                 </div>
+                 <div class="calendar-days-header">
+                     <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+                 </div>
+                 <div id="cal-grid-add" class="calendar-grid"></div>
+             </div>
+        </div>
+        
+        <!-- Custom Category Trigger -->
+        <input type="hidden" id="category-value" value="food">
+        <div class="popup-wrapper">
+             <div id="category-trigger" class="input-fake">🍱 Food</div>
+             <div id="popup-category-add" class="popup-content hidden">
+                 <div id="category-grid-add" class="category-grid"></div>
+             </div>
+        </div>
+  
+        <div id="other-desc-container" class="hidden" style="margin-bottom: 10px;">
+            <input type="text" id="category-other-desc" data-i18n-placeholder="descPlaceholder" placeholder="Description for Other Expense">
+        </div>
+        <input type="number" id="amount" data-i18n-placeholder="amountPlaceholder" placeholder="Nominal (Contoh: 20000)" />
+        <div class="side-by-side">
+            <input type="number" id="bag-price" data-i18n-placeholder="bagLabel" placeholder="Tas/Plastik" />
+            <input type="number" id="tax-price" data-i18n-placeholder="taxLabel" placeholder="Pajak" />
+        </div>
+        <button id="btn-add" data-i18n="btnAdd">Tambah Pengeluaran</button>
+  
+        <div class="dash-line"></div>
+					<div id="capture-area" style="background: white; padding: 5px; border-radius: 8px;">
+							<details class="details-wrap">
+						<summary data-i18n="transactionList"  class="transaction-list">Daftar Transaksi:</summary>
+						<div id="transaction-list">Memuat data...</div>
+					</details>
+					<details class="details-wrap">
+							<summary data-i18n="catBreakdownTitle" class="transaction-list">Rekap Kategori:</summary>
+							<div id="category-list">Generating...</div>
+					 </details>
+					 <details  class="details-wrap" open>
+						 <summary data-i18n="balanceSummary" class="transaction-list">Rekap Saldo:</summary>
+						 <div class="summary" id="summary-section">
+								 <div id="balance-results">Belum ada data.</div>
+					
+								 <h4 data-i18n="settlementTitle" style="margin-bottom: 10px; color: #2c3e50;">Cara Bayar:</h4>
+								 <div id="settlement-plan">Calculating...</div>
+						 </div>
+					 </div>
+           <div class="export-container">
+               <button id="btn-export" style="margin-top: 10px; background: #27ae60;">
+								<i class="fa-solid fa-file-image"></i>
+								<span data-i18n="btnExport">Simpan sebagai Gambar</span>
+							</button>
+           </div>
+         </details>
+   
+         <button id="btn-reset" class="btn-reset">
+					<i class="fa-solid fa-trash-can"></i>
+					<span data-i18n="btnReset">Reset Data Pengeluaran Ini</span>
+				</button>
+       </div>
+ 
+     </div>
+ 
+     <!-- MODALS -->
+ 
+     <!-- Custom Modal: Reset -->
+     <div id="modal-overlay" class="modal-overlay hidden">
+       <div class="modal">
+         <h3 data-i18n="modalTitle">Konfirmasi Hapus</h3>
+         <p data-i18n="modalDesc">Ketik "RESET" untuk menghapus semua data.</p>
+         <input type="text" id="reset-input" placeholder="RESET" />
+         <div class="modal-buttons">
+             <button id="btn-cancel" class="btn-secondary" data-i18n="btnCancel">Batal</button>
+             <button id="btn-confirm" class="btn-danger" data-i18n="btnConfirm">Hapus Permanent</button>
+         </div>
+       </div>
+     </div>
+ 
+     <!-- Custom Modal: Edit -->
+     <div id="edit-modal-overlay" class="modal-overlay hidden">
+         <div class="modal">
+           <h3 data-i18n="modalEditTitle">Edit Transaksi</h3>
+           <input type="hidden" id="edit-id" />
+           <input type="text" id="edit-name" data-i18n-placeholder="namePlaceholder" />
+           
+           
+           <input type="hidden" id="edit-date-value">
+           <div class="popup-wrapper">
+               <div id="edit-date-trigger" class="input-fake" style="margin-bottom: 8px;">Date</div>
+               <div id="popup-calendar-edit" class="popup-content hidden">
+                  <!-- Calendar (Edit) -->
+                  <div class="calendar-header">
+                     <button class="cal-prev btn" data-target="edit">&lt;</button>
+                     <span id="cal-title-edit">Jan 2026</span>
+                     <button class="cal-next btn" data-target="edit">&gt;</button>
+                  </div>
+                  <div class="calendar-days-header">
+                      <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+                  </div>
+                  <div id="cal-grid-edit" class="calendar-grid"></div>
+              </div>
+           </div>
+           
+           <input type="hidden" id="edit-category-value">
+           <div class="popup-wrapper">
+               <div id="edit-category-trigger" class="input-fake" style="margin-bottom: 8px;">⚡ Category</div>
+                <div id="popup-category-edit" class="popup-content hidden">
+                     <div id="category-grid-edit" class="category-grid"></div>
+                </div>
+           </div>
+           <div id="other-edit-desc-container" class="hidden" style="margin-bottom: 10px;">
+               <input type="text" id="edit-desc" data-i18n-placeholder="descPlaceholder" placeholder="Description" />
+           </div>
+           <input type="number" id="edit-amount" data-i18n-placeholder="amountPlaceholder" />
+           <div class="side-by-side">
+               <input type="number" id="edit-bag-price" data-i18n-placeholder="bagLabel" placeholder="Bag" />
+               <input type="number" id="edit-tax-price" data-i18n-placeholder="taxLabel" placeholder="Tax" />
+           </div>
+           <div class="modal-buttons">
+               <button id="btn-edit-cancel" class="btn-secondary" data-i18n="btnCancel">Batal</button>
+               <button id="btn-edit-save" class="btn-primary" data-i18n="btnSave">Simpan</button>
+           </div>
+         </div>
+     </div>
+     
+     <!-- Custom Modal: Delete Item -->
+     <div id="delete-item-modal-overlay" class="hidden modal-overlay">
+         <div class="modal">
+             <h3 data-i18n="modalDeleteItemTitle">Hapus Transaksi</h3>
+             <p data-i18n="modalDeleteItemDesc">Apakah anda yakin ingin menghapus transaksi ini?</p>
+             <div class="modal-buttons">
+                 <button id="btn-delete-cancel" class="btn-secondary" data-i18n="btnCancel">Batal</button>
+                 <button id="btn-delete-confirm" class="btn-danger" data-i18n="btnConfirm">Hapus</button>
+             </div>
+         </div>
+     </div>
+ 
+     <!-- Custom Modal: Create Expense -->
+     <div id="create-expense-modal-overlay" class="modal-overlay hidden">
+         <div class="modal">
+             <h3 data-i18n="modalExpenseTitle">Buat Pengeluaran Baru</h3>
+             <input type="text" id="new-expense-name" data-i18n-placeholder="expenseNamePlaceholder" placeholder="Nama Pengeluaran (Contoh: Liburan Bali)" />
+             <div class="modal-buttons">
+                 <button id="btn-expense-cancel" class="btn-secondary" data-i18n="btnCancel">Batal</button>
+                 <button id="btn-expense-create" class="btn-primary" data-i18n="btnCreate">Buat</button>
+             </div>
+         </div>
+     </div>
+     
+     <!-- Custom Modal: Delete Expense -->
+      <div id="delete-expense-modal-overlay" class="modal-overlay hidden">
+         <div class="modal">
+             <h3 data-i18n="modalDeleteExpenseTitle">Hapus Pengeluaran</h3>
+             <p data-i18n="modalDeleteExpenseDesc">Hapus pengeluaran ini beserta semua datanya?</p>
+             <div class="modal-buttons">
+                 <button id="btn-del-expense-cancel" class="btn-secondary" data-i18n="btnCancel">Batal</button>
+                 <button id="btn-del-expense-confirm" class="btn-danger" data-i18n="btnConfirm">Hapus</button>
+             </div>
+         </div>
+     </div>
+
+    <!-- NEW MODALS MOVED TO IN-PLACE WRAPPERS -->
+    <!-- (Old global modals removed) -->
+
+    <!-- Toast Notification -->
+    <div id="toast">Data saved!</div>
+
+    <!-- Html2Canvas Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+		<script src="https://kit.fontawesome.com/472ab9d74f.js" crossorigin="anonymous"></script>
+    <script type="module" src="script.js"></script>
+  </body>
+</html>

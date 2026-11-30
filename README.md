@@ -83,6 +83,10 @@ split-app/
 - このリポジトリは、毎日使っている実アプリの公開用。本番のデプロイは別で、非公開。
 - コード内の Firebase API キーは設計上公開のもの。アクセスは鍵を隠すのではなく、Firebase Authentication とデータベースルールで守っている。
 
+### 今後の改善アイデア
+
+- **精算ステータスの変更を受け取る人だけに制限する** — 現在は、ログインした人なら誰でも精算の「支払い済み」を切り替えられる。払う側が自分の支払いを済んだことにするのは自己申告でしかないので、受け取る側が「受け取った」と確認して初めてステータスを変えられる形にしたい。前提として、操作しているのが誰かをアプリが知る仕組み（最低限、端末ごとの利用者名。厳密にはアカウントの分離）が要る。
+
 ---
 
 ## English
@@ -166,6 +170,10 @@ It runs entirely in the browser: Firebase is replaced by a localStorage layer (`
 - This repository is a showcase of the real app I use every day. The production deployment is separate and private.
 - The Firebase API key visible in the code is public by design; access is protected by Firebase Authentication and the database rules, not by hiding the key.
 
+### Future Improvements
+
+- **Restrict settlement status changes to the recipient** — Currently, anyone signed in can toggle a settlement's paid status. A payer marking their own payment as paid is only a self-report; the status should change only when the recipient confirms the money arrived. This needs a way for the app to know who is operating it (at minimum a per-device user name; separate accounts for strict enforcement).
+
 ---
 
 ## Bahasa Indonesia
@@ -248,3 +256,7 @@ Berjalan sepenuhnya di browser: Firebase diganti dengan lapisan localStorage (`d
 
 - Repositori ini adalah etalase aplikasi asli yang saya pakai setiap hari. Deployment produksi terpisah dan bersifat pribadi.
 - API key Firebase yang terlihat di kode memang publik by design; akses dilindungi oleh Firebase Authentication dan aturan basis data, bukan dengan menyembunyikan key.
+
+### Rencana Perbaikan
+
+- **Membatasi perubahan status pelunasan hanya untuk penerima** — Saat ini, siapa pun yang masuk dapat mengubah status "lunas" suatu penyelesaian. Pembayar yang menandai pembayarannya sendiri sebagai lunas hanyalah laporan sepihak; status seharusnya berubah hanya ketika penerima mengonfirmasi bahwa uang sudah diterima. Ini memerlukan cara agar aplikasi mengetahui siapa yang sedang menggunakannya (minimal nama pengguna per perangkat; akun terpisah untuk penerapan yang ketat).

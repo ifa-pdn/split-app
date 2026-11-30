@@ -76,7 +76,7 @@ split-app/
 
 **https://ifa-pdn.github.io/split-app/**
 
-ブラウザだけで完結する。Firebase を localStorage の層（`docs/firebase-shim.js`）に置き換え、2人分のサンプルデータ（Alex / Sam）を入れ、ログインは何でも通る。デモで何をしても本番データには一切触れない。本番アプリ自体は非公開で、ここにはリンクしていない。
+ブラウザだけで完結する。Firebase を localStorage の層（`docs/firebase-shim.js`）に置き換え、サンプルデータ（2人のノートと、3人の旅行ノート）を入れ、ログインは何でも通る。デモで何をしても本番データには一切触れない。本番アプリ自体は非公開で、ここにはリンクしていない。
 
 ### 備考
 
@@ -159,7 +159,7 @@ A demo build is published with GitHub Pages from the `docs/` folder:
 
 **https://ifa-pdn.github.io/split-app/**
 
-It runs entirely in the browser: Firebase is replaced by a localStorage layer (`docs/firebase-shim.js`), seeded with sample data for two people (Alex / Sam), and any login is accepted. Nothing you do in the demo touches the real data. The live app itself is private and is not linked here.
+It runs entirely in the browser: Firebase is replaced by a localStorage layer (`docs/firebase-shim.js`), seeded with sample data (a two-person book and a three-person trip book), and any login is accepted. Nothing you do in the demo touches the real data. The live app itself is private and is not linked here.
 
 ### Notes
 
@@ -242,7 +242,7 @@ Versi demo diterbitkan dengan GitHub Pages dari folder `docs/`:
 
 **https://ifa-pdn.github.io/split-app/**
 
-Berjalan sepenuhnya di browser: Firebase diganti dengan lapisan localStorage (`docs/firebase-shim.js`), diisi data contoh untuk dua orang (Alex / Sam), dan login apa pun diterima. Apa pun yang dilakukan di demo tidak menyentuh data asli. Aplikasi aslinya bersifat pribadi dan tidak ditautkan di sini.
+Berjalan sepenuhnya di browser: Firebase diganti dengan lapisan localStorage (`docs/firebase-shim.js`), diisi data contoh (buku untuk dua orang dan buku perjalanan untuk tiga orang), dan login apa pun diterima. Apa pun yang dilakukan di demo tidak menyentuh data asli. Aplikasi aslinya bersifat pribadi dan tidak ditautkan di sini.
 
 ### Catatan
 

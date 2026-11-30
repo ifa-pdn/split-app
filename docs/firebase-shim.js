@@ -2,7 +2,7 @@
 // A drop-in replacement for the Firebase modules used by script.js.
 // Stores everything in localStorage (seeded with sample data) and accepts
 // any login, so the demo never touches the production Firebase project.
-const STORAGE_KEY = "patunganDemoDbV1";
+const STORAGE_KEY = "patunganDemoDbV2";
 
 // ---------- sample data ----------
 function seedData() {
@@ -35,6 +35,17 @@ function seedData() {
         },
         settlements: {
           pay_9lylsq_2490: { paid: true, paidAt: Date.UTC(2026, 9, 25, 10, 0), from: "Sam", to: "Alex", amount: 2490 },
+        },
+      },
+      "demo-nara-trip": {
+        name: "Nara Day Trip",
+        createdAt: Date.UTC(2026, 10, 22, 8, 0),
+        expenses: {
+          "-demo31": { nama: "Rina", keterangan: "Train fare", jumlah: 3960, kategori: "other", waktu: Date.UTC(2026, 10, 22, 9, 30), plastik: 0, pajak: 0 },
+          "-demo32": { nama: "Alex", keterangan: "", jumlah: 5400, kategori: "food", waktu: Date.UTC(2026, 10, 22, 12, 0), plastik: 0, pajak: 0 },
+          "-demo33": { nama: "Sam", keterangan: "Museum tickets", jumlah: 4500, kategori: "other", waktu: Date.UTC(2026, 10, 22, 14, 0), plastik: 0, pajak: 0 },
+          "-demo34": { nama: "Rina", keterangan: "", jumlah: 6870, kategori: "food", waktu: Date.UTC(2026, 10, 22, 18, 30), plastik: 10, pajak: 0 },
+          "-demo35": { nama: "Alex", keterangan: "Snacks", jumlah: 1080, kategori: "other", waktu: Date.UTC(2026, 10, 22, 16, 15), plastik: 0, pajak: 0 },
         },
       },
     },

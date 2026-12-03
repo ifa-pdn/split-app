@@ -8,7 +8,7 @@
 
 ### このプロジェクトについて
 
-共有の家計支出を、メモやチャットのやり取りに頼らず記録するために作った。デモでもチュートリアルでもなく、実際に毎日使っているツールで、食費・掃除用品・薬などの共有出費を記録し、月末に精算している。袋代と税金を別枠にした仕様や、精算の支払い済み管理といった細部は、仕様書からではなく毎日の実使用から生まれた。デザインは落ち着いた森のグリーンを基調に、手描き風に少し揺れた角丸で、表計算っぽくない、温かく個人的な雰囲気を目指した。
+共有の支出を、メモやチャットのやり取りに頼らず記録するために作った。デモでもチュートリアルでもなく、実際に毎日使っているツールで、食費・掃除用品・薬などの共有出費を記録し、月末に精算している。袋代と税金を別枠にした仕様や、精算の支払い済み管理といった細部は、仕様書からではなく毎日の実使用から生まれた。デザインは落ち着いた森のグリーンを基調に、手描き風に少し揺れた角丸で、表計算っぽくない、温かく個人的な雰囲気を目指した。
 
 ### 機能
 
@@ -95,7 +95,7 @@ A shared expense tracker for two or more people — housemates, partners, or a t
 
 ### About the Project
 
-I built this app to track shared household expenses without relying on notes and chat threads. It is not a demo or a tutorial project — it is a tool in daily use, recording groceries, cleaning supplies, medicine and other shared costs, with the balance settled at the end of each month. Details like the separate bag-fee and tax fields and the mark-as-paid settlement came from real daily use, not from a spec. The design uses a calm forest-green palette with hand-drawn, slightly wobbly corners, so the app feels warm and personal rather than like a spreadsheet.
+I built this app to track shared expenses without relying on notes and chat threads. It is not a demo or a tutorial project — it is a tool in daily use, recording groceries, cleaning supplies, medicine and other shared costs, with the balance settled at the end of each month. Details like the separate bag-fee and tax fields and the mark-as-paid settlement came from real daily use, not from a spec. The design uses a calm forest-green palette with hand-drawn, slightly wobbly corners, so the app feels warm and personal rather than like a spreadsheet.
 
 ### Features
 
@@ -182,7 +182,7 @@ Aplikasi pencatat pengeluaran bersama untuk dua orang atau lebih — teman serum
 
 ### Tentang Proyek Ini
 
-Saya membuat aplikasi ini untuk mencatat pengeluaran rumah tangga bersama tanpa bergantung pada catatan dan obrolan chat. Ini bukan demo dan bukan proyek tutorial — aplikasi ini dipakai setiap hari untuk mencatat belanjaan, perlengkapan kebersihan, obat, dan pengeluaran bersama lainnya, dengan penyelesaian saldo di akhir bulan. Detail seperti kolom terpisah untuk biaya kantong plastik dan pajak, serta penandaan pelunasan, lahir dari pemakaian nyata sehari-hari, bukan dari dokumen spesifikasi. Desainnya memakai palet hijau hutan yang tenang dengan sudut membulat ala gambar tangan yang sedikit bergelombang, supaya terasa hangat dan personal, bukan seperti spreadsheet.
+Saya membuat aplikasi ini untuk mencatat pengeluaran bersama tanpa bergantung pada catatan dan obrolan chat. Ini bukan demo dan bukan proyek tutorial — aplikasi ini dipakai setiap hari untuk mencatat belanjaan, perlengkapan kebersihan, obat, dan pengeluaran bersama lainnya, dengan penyelesaian saldo di akhir bulan. Detail seperti kolom terpisah untuk biaya kantong plastik dan pajak, serta penandaan pelunasan, lahir dari pemakaian nyata sehari-hari, bukan dari dokumen spesifikasi. Desainnya memakai palet hijau hutan yang tenang dengan sudut membulat ala gambar tangan yang sedikit bergelombang, supaya terasa hangat dan personal, bukan seperti spreadsheet.
 
 ### Fitur
 
